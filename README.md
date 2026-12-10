@@ -26,15 +26,15 @@ GitHub Pages serves `index.html` from the main branch: Settings → Pages → Bu
 
 The **Desktop apps** workflow builds:
 
-- Windows: `MAPS Setup 1.17.0.exe` (installer with a desktop shortcut) and `MAPS-Portable-1.17.0.exe` (runs without installing)
-- macOS: `MAPS-1.17.0-x64.dmg` (Intel) and `MAPS-1.17.0-arm64.dmg` (Apple Silicon)
-- Linux: `MAPS-1.17.0.AppImage`
+- Windows: `MAPS Setup 1.0.0.exe` (installer with a desktop shortcut) and `MAPS-Portable-1.0.0.exe` (runs without installing)
+- macOS: `MAPS-1.0.0-x64.dmg` (Intel) and `MAPS-1.0.0-arm64.dmg` (Apple Silicon)
+- Linux: `MAPS-1.0.0.AppImage`
 
-To run it: Actions → Desktop apps → Run workflow. When it finishes, the installers are under **Artifacts** at the bottom of the run. To publish them as a release instead, push a version tag (or create a release for tag `v1.17.0` on GitHub):
+To run it: Actions → Desktop apps → Run workflow. When it finishes, the installers are under **Artifacts** at the bottom of the run. To publish them as a release instead, push a version tag (or create a release for tag `v1.0.0` on GitHub):
 
 ```
-git tag v1.17.0
-git push origin v1.17.0
+git tag v1.0.0
+git push origin v1.0.0
 ```
 
 The apps aren't code-signed (that needs a paid Apple Developer or Windows code-signing certificate):
@@ -46,11 +46,11 @@ To build on your own computer: `npm install`, then `npm run dist:win` on Windows
 
 ## Versions
 
-Raise `"version"` in `package.json` for a new release; the installers carry that number.
+MAPS 1.0 is the first full release. Raise `"version"` in `package.json` for a new release; the installers and the start screen carry that number.
 
-## What's in 1.17
+## What's in 1.0
 
-- New maps start with ready-made layers: Background, Trace (50 % opacity, for tracing a picture), Coastline (blue), States / Provinces, Municipalities, Districts and Wards (black). The brush changes colour with the layer.
+- New maps start with ready-made layers: Background, Trace (50 % opacity, for tracing a picture), Coastline (blue), States / Provinces (purple), Municipalities (orange), Districts (red) and Wards (green). The brush changes colour with the layer.
 - Districts → Convert drawn layers: each border layer becomes its own level of shapes and groups. Only the levels you draw are used.
 - Before converting, unclosed shapes are listed one at a time (1 of 12…) with Fix, Skip, Fix all or Ignore. Borders are smoothed (de-pixelated) to an even width.
 - Layers panel: ＋ Above and ＋ Below with a type picker, plus delete, move up/down and properties. RASTER, BORDER and VECTOR badges show the layer type.
